@@ -1,0 +1,28 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+config/floodmon.local.env
+
+# Runtime logs and state
+*.log
+logs/
+*.pid
+*.lock
+*.tmp
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
