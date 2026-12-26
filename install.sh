@@ -20,11 +20,11 @@ if [[ ! -r /etc/os-release ]]; then
 fi
 . /etc/os-release
 if [[ "${ID:-}" != "ubuntu" ]]; then
-  echo "ERROR: este instalador está preparado para Ubuntu 22.04/24.04."
+  echo "ERROR: este instalador está preparado para Ubuntu 22.04/24.04/26.04."
   exit 1
 fi
 case "${VERSION_ID:-}" in
-  22.04|24.04) ;;
+  22.04|24.04|26.04) ;;
   *) echo "ERROR: versión no validada: ${VERSION_ID:-desconocida}"; exit 1 ;;
 esac
 
@@ -105,7 +105,7 @@ Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
 PrivateTmp=true
-ProtectHome=true
+ProtectHome=read-only
 ProtectSystem=full
 ReadWritePaths=$LOG_DIR
 ReadOnlyPaths=$LOG_PATH $CONFIG_DIR/whitelist.txt
